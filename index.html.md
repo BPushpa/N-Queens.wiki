@@ -1,7 +1,11 @@
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
 <script>
+
 $( document ).ready(function() {
+
 var clickedbox=0,clickedrow=0;
+
 /*Identify the clciked box*/
 $('body').on('click','.chess_board div div',function()
 {
@@ -11,10 +15,14 @@ clickedrow=parseInt(clickedrow.slice(clickedrow.length-1));
 var total=parseInt($('#number').val());
 var run=findboxes(clickedbox,clickedrow,total);
 });
+
 /*for answer*/
+
 $('body').on('click','#answer',function()
 {
+
 var xv,yv;
+
 var totalboxes=parseInt($('#number').val());
 for(q=0;q<totalboxes;q++)
 {
@@ -29,6 +37,7 @@ for(q=0;q<totalboxes;q++)
    }
  }
 }
+
 if(xv!=undefined && yv!=undefined)
 {
 var draw=findboxes(xv,yv,totalboxes);
@@ -38,6 +47,7 @@ else
 $('#submit').trigger('click');
 $('#answer').next().empty();
 $('#answer').after('<p>No solution</p>');
+
 }
 });
 function countstar(arra,totalb)
@@ -57,7 +67,10 @@ for(m=0;m<totalb;m++)
  }
  return c;
 }
+
+
 /*draw the empty board*/
+
 $('body').on('click','#submit',function(){
 $('.chess_board').empty();
 	var total=$('#number').val();
@@ -71,12 +84,16 @@ for(i=0;i<total;i++)
 }
 }
 });
+
 /**get the boxes traversing through 'L' direction*/
 function findboxes(clickedbox,clickedrow,total)
 {
+
 var n=total;var list=[];var inc=0;
+
 var x=clickedbox,y=clickedrow;
 list.push([x,y]); /*defin a list which has all the traversed boxes*/
+
 /*Initialize the empty array*/
 var arr = [],
     cols = n;
@@ -88,7 +105,9 @@ var a = [],
 for ( var i = 0; i < cols; i++ ) {
     a[i] = []; 
 }
+
 /*Print empty array for knowing the indexes purpose*/
+
 for(j=0;j<n;j++)
 {
 for(i=0;i<n;i++)
@@ -96,9 +115,13 @@ for(i=0;i<n;i++)
 a[i][j]=i+""+j;
 }
 }
+
+
 printarray(a);
+
 arr[x][y]="*";
 var count=1;
+
 for(k=1;k<n;k++)
 {
 	var checked=false;
@@ -185,6 +208,7 @@ for(k=1;k<n;k++)
 	}	
 }
 printarray(arr,n);
+
 /*check the left empty column*/
 var totalvalue=n;
 for(xvalue=0;xvalue<totalvalue;xvalue++)
@@ -200,9 +224,11 @@ var yvalue=null;
  }
  
 }
+
 drawboard(arr,n);
 return arr;
 }
+
 function printarray(arr,n)
 {
 for(j=0;j<n;j++)
@@ -215,7 +241,10 @@ str=str+arr[i][j]+"|";
 console.log(str);
 console.log("\n");
 }
+
+
 }
+
 function checkright(n,x,y,arr,checked)
 {
 	var i,j;
@@ -234,6 +263,7 @@ if(arr[x-2][y-1]==undefined)
 	}
 }
 }
+
 if(y+1<n && checked==false)
 {
 if(arr[x-2][y+1]==undefined)
@@ -246,10 +276,13 @@ if(arr[x-2][y+1]==undefined)
 		checked=true;
 	}
 }
+
 }
 }
 return [arr,checked,i,j];
 }
+
+
 function checkleft(n,x,y,arr,checked)
 {
 	var i,j;
@@ -269,6 +302,7 @@ if(y-1>=0 && checked==false)
 	}
 	}
 }
+
 if(y+1<n && checked==false)
 {
 if(arr[x+2][y+1]==undefined)
@@ -282,9 +316,13 @@ if(arr[x+2][y+1]==undefined)
 	}
 }
 }
+
 }
 return [arr,checked,i,j];
 }
+
+
+
 function checktop(n,x,y,arr,checked)
 {
 	var i,j;
@@ -303,6 +341,7 @@ if(arr[x-1][y-2]==undefined)
 	}
 }
 }
+
 if(x+1<n && checked==false)
 {
 if(arr[x+1][y-2]==undefined)
@@ -315,10 +354,12 @@ if(arr[x+1][y-2]==undefined)
 		checked=true;
 	}
 }
+
 }
 }
 return [arr,checked,i,j];
 }
+
 function checkbottom(n,x,y,arr,checked)
 {
 	var i,j;
@@ -337,6 +378,7 @@ if(arr[x-1][y+2]==undefined)
 	}
 }
 }
+
 if(x+1<n && checked==false)
 {
 if(arr[x+1][y+2]==undefined)
@@ -349,10 +391,13 @@ if(arr[x+1][y+2]==undefined)
 		checked=true;
 	}
 }
+
 }
 }
 return [arr,checked,i,j];
 }
+
+
 function checkx(n,arr,x)
 {
 	var status=false;
@@ -367,6 +412,7 @@ function checkx(n,arr,x)
 	return status;
 	
 }
+
 function checky(n,arr,y)
 {
 	var status=false;
@@ -381,7 +427,10 @@ function checky(n,arr,y)
 	return status;
 	
 }
+
+
 function checkcrossx(n,arr,x,y){
+
  var status=false;var res=0;
  for(j=0;j<n;j++)
  {
@@ -402,8 +451,11 @@ res=(i-x)/(j-y);
    }
    
  }
+
  return status;
+
 }
+
 function checkempty(n,ivalue,arr)
 {
   for(k=0;k<n;k++)
@@ -415,6 +467,9 @@ function checkempty(n,ivalue,arr)
   
   }
 }
+
+
+
 function drawboard(arr,n)
 {
 $('.chess_board').empty();
@@ -435,7 +490,12 @@ for(i=0;i<n;i++)
 }
 }
 }
+
 });
+
+
+
+
 </script>
 <style type="text/css">
 .filled{
@@ -456,6 +516,7 @@ padding-right:10px;
 border:2px solid white;
 display:inline-block;
 }
+
 </style>
 </head>
 <body>
@@ -470,4 +531,7 @@ Number:<br>
 </div>
 <button type="button" id="answer">Answer</button>
 </body>
+
+
+
 
